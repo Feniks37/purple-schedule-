@@ -1,33 +1,38 @@
-name: Build Purple Schedule 11.0
+name: Build Purple Schedule 15.0
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'PurpleSchedule-Android-Project-v11-Talking-Pet-RU.zip'
+      - 'PurpleSchedule-Android-Project-v15-Pet-Text-Only-RU.zip'
       - '.github/workflows/build.yml'
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip PurpleSchedule-Android-Project-v11-Talking-Pet-RU.zip
+        run: unzip PurpleSchedule-Android-Project-v15-Pet-Text-Only-RU.zip
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build APK
         working-directory: PurpleSchedule
         run: gradle assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: Purple-Schedule-11
+          name: Purple-Schedule-15
           path: PurpleSchedule/app/build/outputs/apk/debug/app-debug.apk
