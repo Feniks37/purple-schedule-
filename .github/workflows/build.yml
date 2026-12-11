@@ -1,22 +1,21 @@
-name: Build Purple Schedule 7.0
+name: Build Purple Schedule 8.0
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'PurpleSchedule-Android-Project-v7-Centered-Photo-RU.zip'
+      - 'PurpleSchedule-Android-Project-v8-Compile-Fix-RU.zip'
       - '.github/workflows/build.yml'
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip PurpleSchedule-Android-Project-v7-Centered-Photo-RU.zip
+        run: unzip PurpleSchedule-Android-Project-v8-Compile-Fix-RU.zip
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -34,5 +33,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Purple-Schedule-7-Centered-Photo-RU
+          name: Purple-Schedule-8
           path: PurpleSchedule/app/build/outputs/apk/debug/app-debug.apk
