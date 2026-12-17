@@ -1,20 +1,21 @@
-name: Build Purple Schedule 21.0
+name: Build Purple Schedule 23.0
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'PurpleSchedule-Android-Project-v21-Weather-Design-RU.zip'
+      - 'PurpleSchedule-Android-Project-v23.zip'
       - '.github/workflows/build.yml'
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip PurpleSchedule-Android-Project-v21-Weather-Design-RU.zip
+        run: unzip PurpleSchedule-Android-Project-v23.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -29,5 +30,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Purple-Schedule-21
+          name: Purple-Schedule-23
           path: PurpleSchedule/app/build/outputs/apk/debug/app-debug.apk
