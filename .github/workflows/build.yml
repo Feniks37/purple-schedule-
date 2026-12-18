@@ -1,10 +1,10 @@
-name: Build Purple Schedule 23.1
+name: Build Purple Schedule 24.0
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'PurpleSchedule-Android-Project-v23.1.zip'
+      - 'PurpleSchedule-Android-Project-v24.zip'
       - '.github/workflows/build.yml'
 
 jobs:
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip PurpleSchedule-Android-Project-v23.1.zip
+        run: unzip PurpleSchedule-Android-Project-v24.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -30,5 +30,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Purple-Schedule-23.1
+          name: Purple-Schedule-24
           path: PurpleSchedule/app/build/outputs/apk/debug/app-debug.apk
